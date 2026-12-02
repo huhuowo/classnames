@@ -20,14 +20,21 @@ Install from the [npm registry](https://www.npmjs.com/) with your package manage
 npm install classnames
 ```
 
-Use with [Node.js](https://nodejs.org/en/), [Browserify](https://browserify.org/), or [webpack](https://webpack.github.io/):
+Import the default export when using ES modules:
 
 ```js
-const classNames = require('classnames');
+import classNames from 'classnames';
 classNames('foo', 'bar'); // => 'foo bar'
 ```
 
-Alternatively, you can simply include `index.js` on your page with a standalone `<script>` tag and it will export a global `classNames` method, or define the module if you are using RequireJS.
+When serving this repository’s `index.js` directly in a browser, import it from a module script:
+
+```html
+<script type="module">
+  import classNames from './index.js';
+  console.log(classNames('foo', 'bar')); // => 'foo bar'
+</script>
+```
 
 ### Project philosophy
 
@@ -153,16 +160,16 @@ There is an alternate version of `classNames` available which correctly dedupes 
 
 This version is slower (about 5x) so it is offered as an opt-in.
 
-To use the dedupe version with Node.js, Browserify, or webpack:
+To use the `dedupe` entry point:
 
 ```js
-const classNames = require('classnames/dedupe');
+import classNames from 'classnames/dedupe';
 
 classNames('foo', 'foo', 'bar'); // => 'foo bar'
 classNames('foo', { foo: false, bar: true }); // => 'bar'
 ```
 
-For standalone (global / AMD) use, include `dedupe.js` in a `<script>` tag on your page.
+When serving the file directly, import the default export from `./dedupe.js` in a module script.
 
 ### Alternate `bind` version (for [css-modules](https://github.com/css-modules/css-modules))
 
@@ -171,7 +178,7 @@ If you are using [css-modules](https://github.com/css-modules/css-modules), or a
 _Note that in ES2015 environments, it may be better to use the "dynamic class names" approach documented above._
 
 ```js
-const classNames = require('classnames/bind');
+import classNames from 'classnames/bind';
 
 const styles = {
   foo: 'abc',
